@@ -5,6 +5,7 @@ from datetime import datetime
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from typing import override
 
 from .serializer import IssueSerializer, ReporterSerializer
 from .models import Issue, Reporter, CriticalIssue, LowPriorityIssue
@@ -30,12 +31,37 @@ def write_data(filename, data):
 
 class IssueListCreateView(APIView):
 
+
+
     # GET /api/issues/
     def get(self, request):
 
         issues = read_data("issues.json")
+        issue_id = request.GET.get("id")
+        status = request.GET.get("status")
+        print(issue_id, status)
+        filtered_issue=issues
+        if issue_id:
+            filtered_issue = next(
+                (item for item in issues if str(item["id"]) == issue_id),
+                None
+            )
 
-        serializer = IssueSerializer(issues, many=True)
+            if filtered_issue is None:
+                return Response(
+                    {"error": "Issue not found"},
+                )
+            serializer = IssueSerializer(filtered_issue)
+            return Response(serializer.data)
+        if status is not None:
+
+            filtered_issue = [
+                item for item in issues
+                if item["status"].lower() == status.lower()
+            ]
+
+        print(filtered_issue)
+        serializer = IssueSerializer(filtered_issue, many=True)
 
         return Response(serializer.data)
 
@@ -82,13 +108,24 @@ class IssueListCreateView(APIView):
 
         return Response(response_data, status=201)
 
-
 class ReporterListCreateView(APIView):
 
     # GET /api/reporters/
     def get(self, request):
+        reporter_id = request.GET.get("id")
+        print(reporter_id)
 
         reporters = read_data("reporters.json")
+        if reporter_id:
+            reporter= next((item for item in reporters if str(item['id'])==reporter_id), None)
+            if reporter is None:
+                return Response(
+                                    {"error": "Reporter not found"},
+                                )
+            serializer = ReporterSerializer(reporter)
+            return Response(serializer.data)
+        
+
 
         serializer = ReporterSerializer(reporters, many=True)
 
@@ -101,7 +138,7 @@ class ReporterListCreateView(APIView):
         serializer = ReporterSerializer(data=request.data)
 
         if not serializer.is_valid():
-            return Response(serializer.errors, status=400)
+            return Response(serializer.errors)
 
         data = serializer.validated_data
 
@@ -112,7 +149,7 @@ class ReporterListCreateView(APIView):
         try:
             reporter.validate()
         except ValueError as e:
-            return Response({"error": str(e)}, status=400)
+            return Response({"error": str(e)})
 
         # 4. Convert to dictionary
         response_data = reporter.to_dict()
@@ -122,4 +159,4 @@ class ReporterListCreateView(APIView):
         reporters.append(response_data)
         write_data("reporters.json", reporters)
 
-        return Response(response_data, status=201)
+        return Response(response_data)
