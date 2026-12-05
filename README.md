@@ -3,16 +3,16 @@
 ## API List 
 ### Reporter endpoints
 
-POST  /api/reporters/  —  Create a new reporter
-GET  /api/reporters/  —  Get all reporters
-GET  /api/reporters/?id=1  —  Get a single reporter by ID
+* POST  /api/reporters/  —  Create a new reporter
+* GET  /api/reporters/  —  Get all reporters
+* GET  /api/reporters/?id=1  —  Get a single reporter by ID
 
 ### Issue endpoints
 
-POST  /api/issues/  —  Create a new issue
-GET  /api/issues/  —  Get all issues
-GET  /api/issues/?id=1  —  Get a single issue by ID
-GET  /api/issues/?status=open  —  Get all issues filtered by status
+* POST  /api/issues/  —  Create a new issue
+* GET  /api/issues/  —  Get all issues
+* GET  /api/issues/?id=1  —  Get a single issue by ID
+* GET  /api/issues/?status=open  —  Get all issues filtered by status
 
 To run the project
 python manage.py runserver
