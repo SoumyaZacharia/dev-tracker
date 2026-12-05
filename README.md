@@ -1,4 +1,7 @@
 # dev-tracker
+  Created a Django project to log github issues. App can create reporters and issues. 
+  Used Django REST Framework APIViews and serializers to separate HTTP handling, input validation, and response serialization from business logic.
+  Used OOP with specialized Issue classes for priority based behaviour and JSON file storage.
 
 ## API List 
 ### Reporter endpoints
@@ -13,6 +16,8 @@
 * GET  /api/issues/  —  Get all issues
 * GET  /api/issues/?id=1  —  Get a single issue by ID
 * GET  /api/issues/?status=open  —  Get all issues filtered by status
+
+
 
 To run the project
 python manage.py runserver
