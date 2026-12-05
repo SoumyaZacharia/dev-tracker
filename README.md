@@ -17,9 +17,11 @@
 To run the project
 python manage.py runserver
 
+#### Create Reporter
+<img width="1345" height="858" alt="image" src="https://github.com/user-attachments/assets/d8109e4e-4c84-4b1f-8c31-c81105cbd60c" />
 
 #### Get reporters 
-<img width="1348" height="788" alt="image" src="https://github.com/user-attachments/assets/e6cdd941-e442-49c0-87c3-368a7d80be72" />
+<img width="1300" height="819" alt="image" src="https://github.com/user-attachments/assets/d359f587-d0d3-497d-ba8f-90b1c0f547f9" />
 
 
 #### Creating an issue
@@ -31,7 +33,7 @@ python manage.py runserver
 #### Get all issues 
 <img width="1383" height="814" alt="image" src="https://github.com/user-attachments/assets/15127d3f-d4e7-46f3-8669-78a3346cf7d3" />
 
-####Get Issues by id
+#### Get Issues by id
 <img width="817" height="586" alt="image" src="https://github.com/user-attachments/assets/8ff7d041-2b55-48fa-86b0-bfbf0b23eedd" />
 
 #### Filter by status
